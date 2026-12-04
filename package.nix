@@ -123,7 +123,7 @@ let
 
       mkdir -p $out/bin
       mkdir -p $out/opt/binaryninja
-      mkdir -p $out/share/pixmaps
+      mkdir -p $out/share/icons/hicolor/256x256/apps
       cp -a . $out/opt/binaryninja/
       ${lib.optionalString useSystemQt ''
         find "$out/opt/binaryninja" \( -type f -o -type l \) -name 'libQt6*.so*' -delete
@@ -134,7 +134,7 @@ let
       ${lib.optionalString (!useFHS) ''
         addAutoPatchelfSearchPath "$out/opt/binaryninja"
       ''}
-      cp ${desktopIcon} $out/share/pixmaps/binaryninja.png
+      cp ${desktopIcon} $out/share/icons/hicolor/256x256/apps/binaryninja.png
       chmod +x $out/opt/binaryninja/binaryninja
       buildPythonPath "$pythonDeps"
       makeWrapper $out/opt/binaryninja/binaryninja $out/bin/binaryninja \
